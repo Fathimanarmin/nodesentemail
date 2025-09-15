@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send Email - Modern Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* General Body Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #e0e7ee); /* Soft gradient background */
+            display: flex; /* Use flexbox for centering */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            min-height: 100vh; /* Full viewport height */
+            margin: 0;
+            padding: 20px; /* Add some padding in case of small screens */
+            box-sizing: border-box; /* Include padding in element's total width and height */
+            color: #333;
+        }
+
+        /* Form Container Styles */
+        .form-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* More pronounced shadow */
+            max-width: 500px; /* Limit form width */
+            width: 90%; /* Responsive width */
+            box-sizing: border-box;
+            animation: fadeInScale 0.8s ease-out forwards; /* Entrance animation */
+            opacity: 0; /* Start hidden for animation */
+            transform: scale(0.95); /* Start slightly smaller */
+        }
+
+        /* Form Header (Optional: Add a title) */
+        .form-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 1.8em;
+        }
+
+        /* Label Styles */
+        label {
+            display: block; /* Each label on its own line */
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        /* Input and Textarea Styles */
+        input[type="email"],
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box; /* Crucial for consistent sizing */
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Smooth transitions */
+        }
+
+        /* Focus styles for inputs and textarea */
+        input[type="email"]:focus,
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #007bff; /* Highlight border on focus */
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); /* Subtle glow */
+            outline: none; /* Remove default outline */
+        }
+
+        /* Textarea specific styles */
+        textarea {
+            resize: vertical; /* Allow only vertical resizing */
+            min-height: 120px; /* Minimum height for message area */
+        }
+
+        /* Submit Button Styles */
+        input[type="submit"] {
+            background-color: #007bff; /* Primary button color */
+            color: #fff;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            width: 100%; /* Make button full width */
+            transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+            letter-spacing: 0.5px;
+        }
+
+        /* Submit Button Hover Effect */
+        input[type="submit"]:hover {
+            background-color: #0056b3; /* Darker blue on hover */
+            transform: translateY(-2px); /* Slight lift effect */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Submit Button Active Effect */
+        input[type="submit"]:active {
+            transform: translateY(0); /* Press down effect */
+            background-color: #004085;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 30px 25px;
+                border-radius: 8px;
+            }
+
+            .form-container h2 {
+                font-size: 1.5em;
+                margin-bottom: 25px;
+            }
+
+            input[type="email"],
+            input[type="text"],
+            textarea {
+                padding: 10px 12px;
+                margin-bottom: 15px;
+            }
+
+            input[type="submit"] {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Send Your Message</h2>
+        <form action="/send_email" method="post">
+            <label for="from">From:</label>
+            <input type="email" name="from" id="from" placeholder="your@example.com" required>
+
+            <label for="to">TO:</label>
+            <input type="email" name="to" id="to" placeholder="recipient@example.com" required>
+
+            <label for="subject">Subject:</label>
+            <input type="text" name="subject" id="subject" placeholder="Your message subject" required>
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" placeholder="Type your message here..." required></textarea>
+
+            <input type="submit" value="Send">
+        </form>
+    </div>
+</body>
+</html>
